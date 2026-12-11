@@ -1,0 +1,6 @@
+---
+# Системные пути, менять их не нужно
+lighthouse_unpack_dir: "/usr/share/nginx/html"
+lighthouse_archive: "/tmp/lighthouse.zip"
+lighthouse_nginx_conf: "/etc/nginx/nginx.conf"
+lighthouse_service_name: "nginx"

@@ -1,0 +1,35 @@
+---
+- name: Install nginx and unzip
+  become: true
+  ansible.builtin.yum:
+    name: "{{ lighthouse_packages }}"
+    state: present
+
+- name: Get lighthouse distrib
+  ansible.builtin.get_url:
+    url: "{{ lighthouse_url }}"
+    dest: "{{ lighthouse_archive }}"
+    mode: "0644"
+
+- name: Unpack lighthouse
+  become: true
+  ansible.builtin.unarchive:
+    src: "{{ lighthouse_archive }}"
+    dest: "{{ lighthouse_unpack_dir }}"
+    remote_src: true
+    creates: "{{ lighthouse_dir }}/index.html"
+
+- name: Deploy nginx config
+  become: true
+  ansible.builtin.template:
+    src: nginx.conf.j2
+    dest: "{{ lighthouse_nginx_conf }}"
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Start nginx service
+  become: true
+  ansible.builtin.service:
+    name: "{{ lighthouse_service_name }}"
+    state: started
+    enabled: true

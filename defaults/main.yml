@@ -1,0 +1,7 @@
+---
+# Можно переопределить, например в group_vars
+lighthouse_url: "https://github.com/VKCOM/lighthouse/archive/refs/heads/master.zip"
+lighthouse_dir: "/usr/share/nginx/html/lighthouse-master"
+lighthouse_packages:
+  - nginx
+  - unzip

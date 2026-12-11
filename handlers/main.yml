@@ -1,0 +1,6 @@
+---
+- name: Reload nginx
+  become: true
+  ansible.builtin.service:
+    name: "{{ lighthouse_service_name }}"
+    state: reloaded
