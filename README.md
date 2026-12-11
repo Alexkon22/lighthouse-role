@@ -43,6 +43,4 @@
 
 Открыть в браузере: `http://<lighthouse_ip>/#http://<clickhouse_ip>:8123/?user=default`
 
-## Автор
 
-Alexkon22
